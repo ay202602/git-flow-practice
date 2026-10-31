@@ -28,7 +28,7 @@ git log --oneline --graph --all
 ## Phase 1: 基本
 
 ### Step 1. main と develop を作る
-- [ ] 完了
+- [x] 完了
 
 ```powershell
 git switch -c main            # すでにmainなら不要。ブランチ名は git branch --show-current で確認
@@ -39,7 +39,7 @@ git switch -c develop
 確認: graphに `main` と `develop` が同じコミットを指している。
 
 ### Step 2. feature を作って --no-ff で develop に戻す
-- [ ] 完了
+- [x] 完了
 
 ```powershell
 git switch -c feature/greeting develop
