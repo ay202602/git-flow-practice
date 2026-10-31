@@ -38,3 +38,11 @@ GitFlowについての知識を学習し実際に練習するためのプロジ�
 # 使えるskill
 - `/gitflow-log` : 学習の振り返りを `docs/progress.md` に記録する
 - `/gitflow-drill` : コンフリクト・restore・reset・revertの練習問題を出す
+
+# 記録・Claude設定ファイルの扱い
+- `docs/progress.md` と Claude関連ファイル(`CLAUDE.md`, `.claude/`)の変更は、学習用のブランチ運用とは分けて扱う
+  - 小さな変更は develop に直接コミットする(`docs:` / `chore(claude):`)
+  - まとまった変更は `feature/claude-*` で `--no-ff` マージする
+- `.claude/settings.local.json` はコミットしない(`.gitignore` で除外)
+- release / hotfix を始める前に、これらの変更を済ませて `git status` をクリーンにする
+- 別PCで作業する前に `git pull`、作業後に `git push` する
