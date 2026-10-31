@@ -53,7 +53,7 @@ git branch -d feature/greeting
 確認: graphに枝分かれとマージコミット(Merge branch 'feature/greeting')が見える。
 
 ### Step 3. release を作り、main にマージ → タグ → develop に戻す
-- [ ] 完了
+- [x] 完了
 
 ```powershell
 git switch -c release/1.0.0 develop
