@@ -68,7 +68,7 @@ git branch -d release/1.0.0
 確認: `main` に `tag: v1.0.0` が付き、`develop` にもreleaseの修正が入っている。
 
 ### Step 4. hotfix を main から作り、main → タグ → develop に戻す
-- [ ] 完了
+- [x] 完了
 
 ```powershell
 git switch -c hotfix/1.0.1 main
