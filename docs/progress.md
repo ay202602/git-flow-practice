@@ -4,7 +4,8 @@
 `/gitflow-log` で追記できます。
 
 ## 合格基準: 現時点の自分の説明
-1. release/hotfixを両方にマージする理由: 両方にマージする理由は、2つのブランチの履歴にずれが生じるのと、develop側のバグが残ったままになるから（前回: releaseの変更Rがdevelopに足りないと、次のreleaseをmainにマージするときにずれて衝突する、とreleaseのみの説明だった。今回: hotfixも対象に含め、developにバグが残る点が加わった）
+1. release/hotfixを両方にマージする理由: mainとdevelopにマージしないと、releaseの場合はdevelop側に古いバージョンが残ったままになり、コミット履歴にずれが生じる。hotfixはdevelop側にバグが残った状態（直したコミットがない）になる。develop側に直っていないコードがあるまま release/1.1.0 をmainにマージすると、バグが治った部分のコード内容が合わずコンフリクトが発生する（前回: hotfixも対象に含め、developにバグが残る点を説明した。今回: 「ずれ」を、次のreleaseをmainにマージしたときのコンフリクトという具体的な結果で説明できた）
+   - 補足（Claudeより）: コンフリクトになるのは同じ箇所を両側が変えた場合のみ。触れていなければ無言でマージが成功する。developは次のreleaseの元なので、修正が無いとバグが次のreleaseや新機能に残る。コンフリクト解決でdevelop側を選ぶと、直したバグがmainで復活する
 2. --no-ffの有無による履歴の違い: --no-ff ではマージコミットができる。グラフの形は今回の場合は feature/greeting が枝分かれした。付けない場合は develop の付箋を前に進める。グラフの形は一直線になる（前回: 未記入）
 3. 個人開発でGitHub Flowが向く理由: （未記入）
 
@@ -49,3 +50,15 @@
 - **分かったこと**
   - hotfixとreleaseで分岐点が異なる（hotfixはmainから、releaseはdevelopから）
   - hotfixのコミットをmainとdevelop両方にマージする理由は、2つのブランチの履歴にずれが生じ、developに修正前のバグが残るから
+
+### 2026-11-03
+- **やったこと**
+  - ステップ5: リモートリポジトリの紐づけを行い、ブランチとタグを確認した
+- **使ったコマンド**: git status / git remote -v / git branch -vv / git ls-remote --heads --tags origin / git log --oneline origin/main..main / git tag -n / git switch main / git push / git push origin --tags
+- **つまずいた点（学習できた点）**
+  - 特になし
+- **分かったこと**
+  - `git branch -vv` の `ahead` の意味（ローカルがリモートより先に進んでいるコミット数）
+  - `git log --oneline origin/main..main` の `..` の意味（左にはなく右にあるコミットを表示する）
+  - developブランチにmain側のマージコミットがある
+    - 補足（Claudeより）: 3cde355 が develop に入ったのは release 経由ではなく、hotfix を develop にマージしたとき（6955efd）。hotfix は 3cde355 から分岐したため、取り込むと一緒に履歴に入る

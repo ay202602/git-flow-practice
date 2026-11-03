@@ -83,7 +83,7 @@ git branch -d hotfix/1.0.1
 確認: `main` に `v1.0.1`、`develop` にもfix が入っている。
 
 ### Step 5. GitHub に push して枝分かれを確認
-- [ ] 完了
+- [x] 完了
 
 ```powershell
 git remote add origin <GitHubのリポジトリURL>
