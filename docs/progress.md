@@ -4,9 +4,9 @@
 `/gitflow-log` で追記できます。
 
 ## 合格基準: 現時点の自分の説明
-1. release/hotfixを両方にマージする理由: mainとdevelopにマージしないと、releaseの場合はdevelop側に古いバージョンが残ったままになり、コミット履歴にずれが生じる。hotfixはdevelop側にバグが残った状態（直したコミットがない）になる。develop側に直っていないコードがあるまま release/1.1.0 をmainにマージすると、バグが治った部分のコード内容が合わずコンフリクトが発生する（前回: hotfixも対象に含め、developにバグが残る点を説明した。今回: 「ずれ」を、次のreleaseをmainにマージしたときのコンフリクトという具体的な結果で説明できた）
+1. release/hotfixを両方にマージする理由: mainとdevelopにマージしないと、releaseの場合はdevelop側に古いバージョンが残ったままになり、コミット履歴にずれが生じる。hotfixはdevelop側にバグが残った状態（直したコミットがない）になる。develop側に直っていないコードがあるまま release/1.1.0 をmainにマージすると、バグが治った部分のコード内容が合わずコンフリクトが発生する（前回: hotfixも対象に含め、developにバグが残る点を説明した。今回: 「ずれ」を、次のreleaseをmainにマージしたときのコンフリクトという具体的な結果で説明できた。11/04: コンフリクト演習後も変化なし）
    - 補足（Claudeより）: コンフリクトになるのは同じ箇所を両側が変えた場合のみ。触れていなければ無言でマージが成功する。developは次のreleaseの元なので、修正が無いとバグが次のreleaseや新機能に残る。コンフリクト解決でdevelop側を選ぶと、直したバグがmainで復活する
-2. --no-ffの有無による履歴の違い: --no-ff ではマージコミットができる。グラフの形は今回の場合は feature/greeting が枝分かれした。付けない場合は develop の付箋を前に進める。グラフの形は一直線になる（前回: 未記入）
+2. --no-ffの有無による履歴の違い: --no-ff ではマージコミットができる。グラフの形は今回の場合は feature/greeting が枝分かれした。付けない場合は develop の付箋を前に進める。グラフの形は一直線になる（前回: 未記入。11/04: コンフリクト演習後も変化なし）
 3. 個人開発でGitHub Flowが向く理由: （未記入）
 
 ## 記録
@@ -62,3 +62,17 @@
   - `git log --oneline origin/main..main` の `..` の意味（左にはなく右にあるコミットを表示する）
   - developブランチにmain側のマージコミットがある
     - 補足（Claudeより）: 3cde355 が develop に入ったのは release 経由ではなく、hotfix を develop にマージしたとき（6955efd）。hotfix は 3cde355 から分岐したため、取り込むと一緒に履歴に入る
+
+### 2026-11-04
+- **やったこと**
+  - Phase 2: コンフリクトの練習（`/gitflow-drill conflict`）
+  - `feature/conflict-a` と `feature/conflict-b` を develop から作り、`src/greeting.py` の同じ行を別の内容にして、`--no-ff` でマージして衝突を起こした
+  - マーカーを手で消して解決し、マージを完了させた
+- **使ったコマンド**: git switch -c / git add / git commit -m / git commit / git merge --no-ff / git branch -m / git branch -d / git diff --check / git status / git log --oneline --graph --all
+- **つまずいた点（学習できた点）**
+  - 特になし
+- **分かったこと**
+  1. コンフリクトは、ブランチごとに同じファイルの行を変えたときに発生する。A を先にマージして衝突しなかったのは、develop が分岐点から一度も進んでいなかったから
+  2. `<<<<<<< HEAD` は今いるブランチ（develop）で、`>>>>>>> feature/conflict-b` はマージしてきた B 側の変更
+  3. `git add` しないと、Git にコンフリクトが解決したことを伝えられない
+    - 補足（Claudeより）: 衝突するのは同じ行（または隣り合う行）を別々に変えたときだけ。別の行なら自動でマージされる。マーカーの `HEAD` はブランチ名ではなく「今チェックアウトしている側」を指す
