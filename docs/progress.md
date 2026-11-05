@@ -76,3 +76,27 @@
   2. `<<<<<<< HEAD` は今いるブランチ（develop）で、`>>>>>>> feature/conflict-b` はマージしてきた B 側の変更
   3. `git add` しないと、Git にコンフリクトが解決したことを伝えられない
     - 補足（Claudeより）: 衝突するのは同じ行（または隣り合う行）を別々に変えたときだけ。別の行なら自動でマージされる。マーカーの `HEAD` はブランチ名ではなく「今チェックアウトしている側」を指す
+
+### 2026-11-05
+- **やったこと**
+  - Phase 2: restore / reset / revert の練習（`/gitflow-drill restore` `reset` `revert`）
+  - restore: git restore と git restore --staged の使い分けと違い
+  - reset: soft、mixed、hardの使い分けとそれぞれの違い
+  - revert: resetとrevertの違い、push後のコミットにrevertを使う理由
+- **使ったコマンド**: git restore / git restore --staged / git restore --staged --worktree / git reset --soft / git reset --mixed / git reset --hard / git reflog / git revert HEAD / git diff / git status / git log --oneline --graph --all
+- **つまずいた点（学習できた点）**
+  - 特になし
+- **分かったこと**
+  - restore
+    1. 作業ツリー、ステージ、コミットの意味
+    2. `--staged` はステージ済みのコミットを作業ツリーに戻すコマンド
+    3. `--staged` と `--worktree` を使って1回でステージと作業ツリーの変更を取り消しできる
+  - reset
+    1. `--soft` `--mixed` `--hard` の使い分けとそれぞれの挙動の違い
+    2. `--hard` を使わない方がいい理由（コミット、ステージ、作業ツリーすべて消すコマンドのため）
+    3. `git reflog` で戻すことができるが、期限があること
+  - revert
+    1. `reset` と `revert` の違い
+    2. push済みのコミットには `revert` を使う理由
+    3. resetでpush済みのコミットを消すと、手元の履歴とリモート側の履歴にずれが生じ、push拒否される。`--force` を使って修正できるが、別PCの履歴を壊す可能性があるため使わない
+    - 補足（Claudeより）: `--staged` が戻すのは「コミット」ではなく、ステージに載せた変更。コピー元は最新のコミット、コピー先がステージで、ファイルの中身は変わらない。また reset は `--soft` でも履歴（コミットの並び）は消える。`--soft` で残るのは変更の内容。`--hard` でも、コミット済みの内容なら reflog で戻せる。戻せないのは、一度もコミットしていない変更

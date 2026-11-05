@@ -99,8 +99,8 @@ git log --oneline --graph --all
 ## Phase 2: 追加課題
 - [x] コンフリクトを意図的に起こして手動解決する（`/gitflow-drill conflict`）
 - [x] restore を試す（`/gitflow-drill restore`）
-- [ ] reset を試す（`/gitflow-drill reset`）。push済みの履歴には使わない
-- [ ] revert を試す（`/gitflow-drill revert`）
+- [x] reset を試す（`/gitflow-drill reset`）。push済みの履歴には使わない
+- [x] revert を試す（`/gitflow-drill revert`）
 - [ ] Pull Request で feature → develop をマージする（GitHub上で操作）
 - [ ] GitHub Flow（feature → PR → main）を10分だけ試し、Git Flowとの違いを体感する
 
