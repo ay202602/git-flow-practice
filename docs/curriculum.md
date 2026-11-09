@@ -101,7 +101,7 @@ git log --oneline --graph --all
 - [x] restore を試す（`/gitflow-drill restore`）
 - [x] reset を試す（`/gitflow-drill reset`）。push済みの履歴には使わない
 - [x] revert を試す（`/gitflow-drill revert`）
-- [ ] Pull Request で feature → develop をマージする（GitHub上で操作）
+- [x] Pull Request で feature → develop をマージする（GitHub上で操作）
 - [ ] GitHub Flow（feature → PR → main）を10分だけ試し、Git Flowとの違いを体感する
 
 ## Phase 3: 合格確認
