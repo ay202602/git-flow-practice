@@ -1,3 +1,4 @@
+# PR練習用の変更
 def greet(name):
     name = name.strip()
     if not name:
