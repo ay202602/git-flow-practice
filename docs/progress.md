@@ -8,7 +8,7 @@
    - 補足（Claudeより）: コンフリクトになるのは同じ箇所を両側が変えた場合のみ。触れていなければ無言でマージが成功する。developは次のreleaseの元なので、修正が無いとバグが次のreleaseや新機能に残る。コンフリクト解決でdevelop側を選ぶと、直したバグがmainで復活する
 2. --no-ffの有無による履歴の違い: --no-ff ではマージコミットができる。グラフの形は今回の場合は feature/greeting が枝分かれした。付けない場合は develop の付箋を前に進める。グラフの形は一直線になる（前回: 未記入。11/04: コンフリクト演習後も変化なし。11/09: 「早送りできる場面でもマージコミットを作る」「グラフが分岐した形で残る」と説明。PRのSquash/Rebaseは一直線になると予想できた。マージコミット1つで取り消せる理由は忘れていた）
    - 補足（11/09 Claudeより）: マージコミットが「機能のまとまり」を1つのコミットで表すため、`git revert -m 1` で1回で取り消せる。早送りだと各コミットが並ぶだけで、まとまりが履歴から読めない。Squashは全コミットを1つに潰し、Rebaseは各コミットを付け替える（ハッシュが変わる）。どちらもマージコミットは作らない
-3. 個人開発でGitHub Flowが向く理由: （未記入）
+3. 個人開発でGitHub Flowが向く理由: 個人開発では複数人が並行して開発することや複数バージョンで保守する必要性が無いため、1人でPRで確認すればmainを常に安定した状態に保てるため（前回: 未記入）
 
 ## 記録
 <!-- 新しい記録は下に追記 -->
@@ -117,3 +117,15 @@
   - PRのタイトルはConventional Commits形式で記述する
   - GitHub上で操作した後は、ローカル側でブランチを削除し、developブランチをプルする
     - 補足（Claudeより）: PR #1 を「Create a merge commit」でマージした（e7f11a9）。ローカルの `--no-ff` と同じ履歴の形になり、違いはマージ前にWeb上で差分とコンフリクトの有無を確認できる点。リモートのブランチ削除後は `git fetch --prune` で追跡情報も消す
+
+### 2026-11-10
+- **やったこと**
+  - Phase 2: GitHub Flowを試した。`main` から `feature/github-flow-practice` を作成し、READMEを1コミット。pushしてPR #2（base は `main`）を作成し、GitHub上でマージ後にブランチを削除。ローカルを `git pull` と `git fetch --prune` で同期した
+- **使ったコマンド**: git switch / git pull / git switch -c / git add / git commit -m / git push -u origin / git branch -d / git fetch --prune / git status / git log --oneline --graph --all
+  - 補足（Claudeより）: 記録の更新中に、`main` に未コミットの `docs/` 変更を持ったまま `git switch develop` してエラーになった。`main` と `develop` で `docs/` の内容が違ったため。`git restore` で破棄し、`develop` 上でやり直した
+- **つまずいた点（学習できた点）**
+  - 特になし
+- **分かったこと**
+  1. GitFlowとGitHubFlowの違い
+  2. 個人開発でGitHubFlowの方が向いている理由
+    - 補足（Claudeより）: 今回は `main` から分岐したため、`develop` の変更が入らず、`main` と `develop` が分かれたままになった。2つのモデルを同じリポジトリで混ぜた結果。未コミットの変更があるときにブランチを切り替えると、ファイルの内容が違う場合は `would be overwritten by checkout` で止まる（変更を失わないための安全装置）

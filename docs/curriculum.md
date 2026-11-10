@@ -102,10 +102,10 @@ git log --oneline --graph --all
 - [x] reset を試す（`/gitflow-drill reset`）。push済みの履歴には使わない
 - [x] revert を試す（`/gitflow-drill revert`）
 - [x] Pull Request で feature → develop をマージする（GitHub上で操作）
-- [ ] GitHub Flow（feature → PR → main）を10分だけ試し、Git Flowとの違いを体感する
+- [x] GitHub Flow（feature → PR → main）を10分だけ試し、Git Flowとの違いを体感する
 
 ## Phase 3: 合格確認
 自分の言葉で説明する（`/gitflow-log` で記録）。
 - [ ] なぜreleaseとhotfixはmainとdevelopの両方にマージするのか
 - [ ] --no-ffを付けるときと付けないときで、履歴がどう変わるか
-- [ ] 個人リポジトリでGit FlowよりGitHub Flowが向く理由
+- [x] 個人リポジトリでGit FlowよりGitHub Flowが向く理由
