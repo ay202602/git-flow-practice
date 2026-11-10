@@ -17,3 +17,5 @@ GitFlowの必要知識を学習し、取得する練習用リポジトリ
 2. 各ステップ後に `git status` と `git log --oneline --graph --all` で確認する
 3. 区切りで `/gitflow-log` を使って振り返りを記録する
 4. 基本ステップ後に `/gitflow-drill conflict` などで追加課題に取り組む
+
+GitHub Flow practice
