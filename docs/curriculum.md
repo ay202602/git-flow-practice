@@ -106,6 +106,6 @@ git log --oneline --graph --all
 
 ## Phase 3: 合格確認
 自分の言葉で説明する（`/gitflow-log` で記録）。
-- [ ] なぜreleaseとhotfixはmainとdevelopの両方にマージするのか
-- [ ] --no-ffを付けるときと付けないときで、履歴がどう変わるか
+- [x] なぜreleaseとhotfixはmainとdevelopの両方にマージするのか
+- [x] --no-ffを付けるときと付けないときで、履歴がどう変わるか
 - [x] 個人リポジトリでGit FlowよりGitHub Flowが向く理由
