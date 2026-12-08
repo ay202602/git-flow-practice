@@ -9,7 +9,7 @@ Claude Code をGitFlowの専属講師として活用し、自分が理解でき�
 
 ## 学習の状態と今後の運用方針
 - **学習完了日**：2026-11-12（木）
-- **今後の運用方針**：アーカイブとして保存、Git運用はGitHub Flowを採用、`develop` は削除予定
+- **今後の運用方針**：アーカイブとして保存、Git運用はGitHub Flowを採用、`develop` は削除済み
 
 ## 学習したこと
 - 各ブランチの役割（ `main` / `develop` / `feature` / `release` / `hotfix`）
@@ -62,4 +62,3 @@ Claude Code をGitFlowの専属講師として活用し、自分が理解でき�
 3. 区切りで `/gitflow-log` を使って振り返りを記録する
 4. 基本ステップ後に `/gitflow-drill conflict` などで追加課題に取り組む
 
-GitHub Flow practice
